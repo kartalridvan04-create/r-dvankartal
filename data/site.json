@@ -21,16 +21,24 @@
     {
       "id": "karma",
       "title": "Karma Kullanım Kompleksi",
-      "year": "",
+      "year": "2025",
       "loc": "Çankaya, Ankara",
       "type": "AVM, rezidans, ofis",
       "area": "329.787",
       "status": "Öğrenci projesi · MİM 401",
       "desc": "Kızılırmak Nehri'nin akışkan hareketinin mekânsal bir yorumu olarak ele alınmıştır. Bu akış yalnızca form üretmekle kalmayıp yapı kütlesi üzerinde “yanal aşındırma” etkisi yaratarak merkezi aksın oluşmasına neden olmuştur. Zemin kütlesini ikiye bölen bu kamusal aks, nehir gibi yapının içinden akarak kullanıcı sirkülasyonunu yönlendiren ana omurga haline gelmiştir.\nKuleler bu akışın devamı olarak dönerek yükselir, farklı noktalarda genişleyip daralan geometrilerle dinamik bir siluet oluşturur. Yapı, statik bir kütle olmaktan çıkıp hareket hissi veren bir organizmaya dönüşür.\nGeliştirilen parametrik cephe sistemi bu karmaşık geometrilere uyum sağlayacak şekilde tasarlanmış ve güneş kontrolü gibi çevresel faktörlere cevap verecek biçimde kurgulanmıştır.",
-      "cover": "assets/karma-kapak.jpg",
+      "cover": "assets/ANA_PORTFOLYO-_RIDVAN_KARTAL-05.jpg",
       "gallery": [
-        "assets/karma-1.jpg",
-        "assets/karma-2.jpg"
+        "assets/ANA_PORTFOLYO-_RIDVAN_KARTAL-06.jpg",
+        "assets/ANA_PORTFOLYO-_RIDVAN_KARTAL-07.jpg",
+        "assets/ANA_PORTFOLYO-_RIDVAN_KARTAL-08.jpg",
+        "assets/ANA_PORTFOLYO-_RIDVAN_KARTAL-09.jpg",
+        "assets/ANA_PORTFOLYO-_RIDVAN_KARTAL-10.jpg",
+        "assets/ANA_PORTFOLYO-_RIDVAN_KARTAL-11.jpg",
+        "assets/ANA_PORTFOLYO-_RIDVAN_KARTAL-12.jpg",
+        "assets/ANA_PORTFOLYO-_RIDVAN_KARTAL-13.jpg",
+        "assets/ANA_PORTFOLYO-_RIDVAN_KARTAL-14.jpg",
+        "assets/ANA_PORTFOLYO-_RIDVAN_KARTAL-15.jpg"
       ],
       "seed": 1,
       "footprint": "17.911",
