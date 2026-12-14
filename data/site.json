@@ -59,7 +59,13 @@
       "desc": "Bu konut projesi, Autodesk Revit kullanılarak tamamen BIM tabanlı bir yaklaşımla geliştirilmiştir. Projedeki tüm planlar, kesitler, görünüşler, çatı sistemi ve malzeme detayları tek bir model üzerinden üretilmiştir.",
       "cover": "assets/uygulama-kapak.jpg",
       "gallery": [
-        "assets/uygulama-1.jpg"
+        "assets/ANA_PORTFOLYO-_RIDVAN_KARTAL-18.jpg",
+        "assets/ANA_PORTFOLYO-_RIDVAN_KARTAL-19.jpg",
+        "assets/ANA_PORTFOLYO-_RIDVAN_KARTAL-20.jpg",
+        "assets/ANA_PORTFOLYO-_RIDVAN_KARTAL-21.jpg",
+        "assets/ANA_PORTFOLYO-_RIDVAN_KARTAL-22.jpg",
+        "assets/ANA_PORTFOLYO-_RIDVAN_KARTAL-23.jpg",
+        "assets/ANA_PORTFOLYO-_RIDVAN_KARTAL-24.jpg"
       ],
       "seed": 2,
       "footprint": "112,95",
@@ -78,10 +84,16 @@
       "area": "10.536",
       "status": "Öğrenci projesi · MİM 402",
       "desc": "Proje, eğimli topografya ile bütünleşen parçalı kütle organizasyonu ve farklı kotları bağlayan kamusal omurga üzerine kurgulanmıştır. Dolaşım sistemi yalnızca erişim sağlamakta; sergileme, üretim ve sosyal etkileşimi destekleyen mekânsal bir deneyime dönüşmektedir. Teraslar, avlular ve yarı açık mekânlar yapının temel karakterini oluşturmaktadır.",
-      "cover": "assets/mimfak-kapak.jpg",
+      "cover": "assets/ANA_PORTFOLYO-_RIDVAN_KARTAL-26.jpg",
       "gallery": [
-        "assets/mimfak-1.jpg",
-        "assets/mimfak-2.jpg"
+        "assets/ANA_PORTFOLYO-_RIDVAN_KARTAL-27.jpg",
+        "assets/ANA_PORTFOLYO-_RIDVAN_KARTAL-28.jpg",
+        "assets/ANA_PORTFOLYO-_RIDVAN_KARTAL-30.jpg",
+        "assets/ANA_PORTFOLYO-_RIDVAN_KARTAL-31.jpg",
+        "assets/ANA_PORTFOLYO-_RIDVAN_KARTAL-32.jpg",
+        "assets/ANA_PORTFOLYO-_RIDVAN_KARTAL-33.jpg",
+        "assets/ANA_PORTFOLYO-_RIDVAN_KARTAL-34.jpg",
+        "assets/ANA_PORTFOLYO-_RIDVAN_KARTAL-35.jpg"
       ],
       "seed": 3,
       "footprint": "2.395",
@@ -100,10 +112,13 @@
       "area": "5.847",
       "status": "Öğrenci projesi · MİM 302",
       "desc": "Sakarya'nın Söğütlü ilçesinde yer alan tarihi Harmantepe Kalesi çevresinde tasarlanmış 4 yıldızlı bir otel projesidir. Tasarım sürecinde mevcut tarihi doku ile çağdaş mimari yaklaşım arasında dengeli bir ilişki kurulması hedeflenmiştir.\nKonaklama, sosyal alanlar ve peyzaj düzenlemeleri bütüncül bir sistem içinde ele alınırken kalenin mekânsal karakteri ve savunma yapılarının geometrik dili tasarımın çıkış noktasını oluşturmuştur. Yapı kütleleri tarihi çevreye uyum sağlayacak şekilde konumlandırılmış, açık alan kararları kullanıcı deneyimini güçlendirecek biçimde peyzajla bütünleştirilmiştir.",
-      "cover": "assets/kale-kapak.jpg",
+      "cover": "assets/ANA_PORTFOLYO-_RIDVAN_KARTAL-37.jpg",
       "gallery": [
-        "assets/kale-1.jpg",
-        "assets/kale-2.jpg"
+        "assets/ANA_PORTFOLYO-_RIDVAN_KARTAL-38.jpg",
+        "assets/ANA_PORTFOLYO-_RIDVAN_KARTAL-39.jpg",
+        "assets/ANA_PORTFOLYO-_RIDVAN_KARTAL-40.jpg",
+        "assets/ANA_PORTFOLYO-_RIDVAN_KARTAL-41.jpg",
+        "assets/ANA_PORTFOLYO-_RIDVAN_KARTAL-42.jpg"
       ],
       "seed": 4,
       "footprint": "3.292",
@@ -122,9 +137,13 @@
       "area": "1.848",
       "status": "Öğrenci projesi · MİM 202",
       "desc": "Tasarım, dairesel formlar üzerinden kurgulanarak çocukların mekân içerisinde daha özgür ve akıcı hareket etmesi hedeflenmiştir. Yapı, arazi kotlarına uyum sağlayarak farklı seviyelerde açık ve yarı açık mekânlar oluşturur. Bu yaklaşım, öğrenme ve oyun alanlarını iç içe geçirerek etkileşimli bir mekânsal deneyim sunar.",
-      "cover": "assets/anaokul-kapak.jpg",
+      "cover": "assets/ANA_PORTFOLYO-_RIDVAN_KARTAL-44.jpg",
       "gallery": [
-        "assets/anaokul-1.jpg"
+        "assets/ANA_PORTFOLYO-_RIDVAN_KARTAL-45.jpg",
+        "assets/ANA_PORTFOLYO-_RIDVAN_KARTAL-46.jpg",
+        "assets/ANA_PORTFOLYO-_RIDVAN_KARTAL-47.jpg",
+        "assets/ANA_PORTFOLYO-_RIDVAN_KARTAL-48.jpg",
+        "assets/ANA_PORTFOLYO-_RIDVAN_KARTAL-49.jpg"
       ],
       "seed": 5,
       "footprint": "1.325",
@@ -143,9 +162,14 @@
       "area": "317",
       "status": "Öğrenci projesi · MİM 201",
       "desc": "Tasarım, kare ve dikdörtgen geometrilerin sade kullanımı üzerine kurulmuştur. Yapının yönlenmesi, doğal ışık kullanımı ve enerji performansı tasarımın ana belirleyicileri olmuştur. Proje, minimum form ile maksimum çevresel verim elde etmeyi amaçlamaktadır.",
-      "cover": "assets/pasif-kapak.jpg",
+      "cover": "assets/ANA_PORTFOLYO-_RIDVAN_KARTAL-53.jpg",
       "gallery": [
-        "assets/pasif-1.jpg"
+        "assets/ANA_PORTFOLYO-_RIDVAN_KARTAL-51.jpg",
+        "assets/ANA_PORTFOLYO-_RIDVAN_KARTAL-52.jpg",
+        "assets/ANA_PORTFOLYO-_RIDVAN_KARTAL-54.jpg",
+        "assets/ANA_PORTFOLYO-_RIDVAN_KARTAL-55.jpg",
+        "assets/ANA_PORTFOLYO-_RIDVAN_KARTAL-56.jpg",
+        "assets/ANA_PORTFOLYO-_RIDVAN_KARTAL-57.jpg"
       ],
       "seed": 6,
       "footprint": "270",
@@ -166,8 +190,9 @@
       "desc": "Revit ve Dynamo kullanılarak geliştirilen BIM tabanlı parametrik tasarım çalışmalarını içerir. Çalışmalar; adaptif cephe sistemleri, özel family tasarımları ve algoritmik form üretimlerini kapsar ve tasarımın veri ve parametreler üzerinden kontrol edilebildiği sistematik bir yaklaşımı ortaya koyar.",
       "cover": "assets/bim-kapak.jpg",
       "gallery": [
-        "assets/bim-1.jpg",
-        "assets/bim-2.jpg"
+        "assets/ANA_PORTFOLYO-_RIDVAN_KARTAL-59.jpg",
+        "assets/ANA_PORTFOLYO-_RIDVAN_KARTAL-60.jpg",
+        "assets/ANA_PORTFOLYO-_RIDVAN_KARTAL-61.jpg"
       ],
       "seed": 7,
       "footprint": "",
@@ -182,6 +207,6 @@
     "font": "klasik",
     "ground": "tas",
     "accent": "mavi",
-    "mode": "koyu"
+    "mode": "acik"
   }
 }
