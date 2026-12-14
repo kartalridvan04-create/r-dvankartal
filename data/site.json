@@ -169,5 +169,11 @@
       "modelLink": "",
       "cat": "okul"
     }
-  ]
+  ],
+  "theme": {
+    "font": "klasik",
+    "ground": "tas",
+    "accent": "mavi",
+    "mode": "auto"
+  }
 }
