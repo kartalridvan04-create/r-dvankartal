@@ -245,6 +245,8 @@ footer{padding-block:28px 40px;border-top:1px solid var(--line);display:flex;jus
 }
 
 </style>
+<script src="tema.js"></script>
+<script>window.TEMA&&TEMA.restore()</script>
 </head>
 <body>
 <div id="root"><div id="hdr"></div><main id="view" class="wrap"></main><div id="ftr"></div></div>
@@ -818,7 +820,7 @@ function norm(d){
   });
   return d;
 }
-fetch('data/site.json',{cache:'no-cache'}).then(function(r){if(!r.ok)throw new Error('http');return r.json()}).then(function(d){S=norm(d);renderAll(null)}).catch(function(){$('#view').innerHTML='<section class="hero"><h1>Site verisi yüklenemedi.</h1><p>data/site.json dosyası bulunamadı.</p></section>'});
+fetch('data/site.json',{cache:'no-cache'}).then(function(r){if(!r.ok)throw new Error('http');return r.json()}).then(function(d){S=norm(d);if(window.TEMA)TEMA.apply(d.theme);renderAll(null)}).catch(function(){$('#view').innerHTML='<section class="hero"><h1>Site verisi yüklenemedi.</h1><p>data/site.json dosyası bulunamadı.</p></section>'});
 })();
 
 </script>

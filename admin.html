@@ -50,7 +50,18 @@ details li{margin:4px 0}
 .conn .ok{color:var(--ok);font-weight:600}
 .msg.good{border-color:var(--ok)}
 .msg{padding:10px 12px;border-radius:6px;background:var(--bg);border:1px solid var(--line);margin-bottom:14px}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-bottom:20px}
+.opt{text-align:left;border:1px solid var(--line);background:var(--bg);border-radius:8px;padding:11px 13px;cursor:pointer;display:grid;gap:4px;align-content:start;min-width:0}
+.opt:hover{border-color:var(--ink)}
+.opt[aria-pressed="true"]{border-color:var(--accent);outline:2px solid var(--accent)}
+.opt:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.opt .smp{font-size:25px;line-height:1.15;font-weight:600;overflow-wrap:anywhere}
+.opt .sub{font-size:13px;color:var(--mute)}
+.sw{display:flex;gap:5px}
+.sw i{width:26px;height:26px;border-radius:50%;border:1px solid var(--line)}
+.frm{width:100%;height:560px;border:1px solid var(--line);border-radius:8px;background:var(--bg);display:block}
 </style>
+<script src="tema.js"></script>
 </head>
 <body>
 <div class="top"><div class="top-in">
@@ -245,13 +256,35 @@ function projectForm(i){
    +f('BIM 360 / Dalux bağlantısı','modelLink',p.modelLink,0,'İsteğe bağlı. https:// ile başlamalı.');
 }
 function label(p,i){return (p.cat==='is'?'Projeler · ':'Okul · ')+(i+1)+'. '+(p.title||'Adsız proje')}
+function themeForm(){
+  var t=TEMA.norm(D.theme);
+  function opt(k,o,inner){return '<button type="button" class="opt" data-tema="'+k+'" data-id="'+o.id+'" aria-pressed="'+(t[k]===o.id)+'">'+inner+'<b>'+o.ad+'</b>'+(o.not?'<span class="sub">'+o.not+'</span>':'')+'</button>'}
+  function sw(a){return '<span class="sw">'+a.map(function(c){return '<i style="background:'+c+'"></i>'}).join('')+'</span>'}
+  TEMA.FONTS.forEach(function(f){TEMA.loadFont(f.id)});
+  return '<h2>Görünüm</h2><p class="state" style="margin-top:-8px">Seçtiklerin aşağıdaki önizlemede hemen görünür. Siteye geçmesi için üstteki <b>Yayınla</b> düğmesine bas.</p>'
+   +'<p class="lbl">Yazı tipi</p><div class="opts">'+TEMA.FONTS.map(function(f){return opt('font',f,'<span class="smp" style="font-family:'+esc(f.d)+'">Işık &amp; Gölge</span>')}).join('')+'</div>'
+   +'<p class="lbl">Zemin rengi</p><div class="opts">'+TEMA.GROUNDS.map(function(g){return opt('ground',g,sw([g.l[0],g.l[1],g.l[3]]))}).join('')+'</div>'
+   +'<p class="lbl">Vurgu rengi</p><div class="opts">'+TEMA.ACCENTS.map(function(a){return opt('accent',a,sw(a.c||['#111111','#F2F2F2']))}).join('')+'</div>'
+   +'<p class="lbl">Açık / koyu</p><div class="opts">'+TEMA.MODES.map(function(m){return opt('mode',m,'')}).join('')+'</div>'
+   +'<div class="btns" style="margin-bottom:20px"><button type="button" class="btn sm" data-tema="reset">İlk görünüme dön</button></div>'
+   +'<p class="lbl">Önizleme</p><iframe class="frm" id="frm" src="index.html" title="Site önizlemesi"></iframe>';
+}
+function showTheme(){var w=$('#frm');w=w&&w.contentWindow;if(w&&w.TEMA)w.TEMA.preview(D.theme)}
+document.addEventListener('click',function(e){
+  var b=e.target.closest('[data-tema]');if(!b||!D)return;
+  var k=b.getAttribute('data-tema'),t=TEMA.norm(D.theme);
+  if(k==='reset')t=TEMA.norm(null);else t[k]=b.getAttribute('data-id');
+  D.theme=t;setDirty(true);showTheme();
+  document.querySelectorAll('.opt').forEach(function(o){o.setAttribute('aria-pressed',String(t[o.getAttribute('data-tema')]===o.getAttribute('data-id')))});
+});
 function render(){
   if(!D)return;
-  var h='<button class="item'+(sel==='profile'?' on':'')+'" data-sel="profile">Bilgilerim</button>';
+  var h='<button class="item'+(sel==='profile'?' on':'')+'" data-sel="profile">Bilgilerim</button><button class="item'+(sel==='theme'?' on':'')+'" data-sel="theme">Görünüm (font ve renk)</button>';
   D.projects.forEach(function(p,i){h+='<button class="item'+(String(i)===String(sel)?' on':'')+'" data-sel="'+i+'">'+esc(label(p,i))+'</button>'});
   h+='<button class="btn primary" data-act="add" data-cat="okul" style="justify-content:center">+ Yeni okul projesi</button><button class="btn primary" data-act="add" data-cat="is" style="justify-content:center">+ Yeni proje (iş hayatı)</button>';
   $('#side').innerHTML=h;
-  $('#main').innerHTML=sel==='profile'?profileForm():projectForm(+sel);
+  $('#main').innerHTML=sel==='profile'?profileForm():sel==='theme'?themeForm():projectForm(+sel);
+  if(sel==='theme')$('#frm').addEventListener('load',showTheme);
 }
 function lines(v){return String(v).split(/\n+/).map(function(x){return x.trim()}).filter(Boolean)}
 document.addEventListener('input',function(e){

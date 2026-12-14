@@ -6,7 +6,8 @@
 ## Dosyalar
 - `index.html`: sitenin kendisi
 - `admin.html`: yönetim paneli
-- `data/site.json`: yazılar ve proje bilgileri
+- `tema.js`: panelin Görünüm bölümündeki font ve renk seçenekleri
+- `data/site.json`: yazılar, proje bilgileri ve seçili görünüm
 - `assets/`: görseller, videolar, modeller, logo, fotoğraf
 
 ## Yönetim paneline giriş (bir kere yapılır)
