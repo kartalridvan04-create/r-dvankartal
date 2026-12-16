@@ -133,7 +133,7 @@ function cleanName(n){
 function usedPaths(){
   var u={};
   function a(x){if(x)u[x]=1}
-  a(D&&D.profile.photo);a(D&&D.profile.logo);
+  a(D&&D.profile.photo);a(D&&D.profile.logo);a(D&&D.home&&D.home.image);
   ((D&&D.projects)||[]).forEach(function(p){a(p.cover);(p.gallery||[]).forEach(a);(p.videos||[]).forEach(a);if(p.model)a(p.model.file)});
   return u;
 }
@@ -171,6 +171,7 @@ function validate(){
   var bad=D.projects.filter(function(p){return p.modelLink&&p.modelLink.indexOf('https://')!==0});
   if(bad.length)return '“'+esc(bad[0].title)+'” projesindeki BIM bağlantısı https:// ile başlamalı.';
   if(D.profile.linkedin&&D.profile.linkedin.indexOf('https://')!==0)return 'LinkedIn adresi https:// ile başlamalı.';
+  if(D.home.bg&&!HEX.test(D.home.bg.trim()))return 'Ana sayfadaki kenar rengi #D4CFCC gibi bir renk kodu olmalı.';
   return '';
 }
 function publish(){
@@ -203,12 +204,15 @@ function publish(){
   .catch(function(e){note(errTr(e))})
   .then(function(){busy=false;pb.disabled=false;pb.textContent='Yayınla'});
 }
+var HEX=/^#([0-9a-f]{3}|[0-9a-f]{6})$/i;
+var HOME_DEF={image:'',bg:'#DCD7D4',alt:'',menuLabel:'Menü',kicker:'',title:'',text:'',showProjects:true,workTitle:'Seçili projeler'};
 function norm(d){
   d.profile=d.profile||{};d.projects=d.projects||[];
+  var h=d.home||{};d.home={};Object.keys(HOME_DEF).forEach(function(k){d.home[k]=h[k]==null?HOME_DEF[k]:h[k]});
   d.projects.forEach(function(p){p.cat=p.cat==='is'?'is':'okul';p.gallery=p.gallery||[];p.videos=p.videos||[];if(!p.model||!p.model.file)p.model=null;p.modelLink=p.modelLink||''});
   return d;
 }
-function set(d){D=norm(d);sel='profile';setDirty(false);$('#msg').innerHTML='';render()}
+function set(d){D=norm(d);sel='home';setDirty(false);$('#msg').innerHTML='';render()}
 function load(){
   var src=(TK&&REPO)?gh('/repos/'+REPO+'/contents/data/site.json',{raw:true}).then(function(t){return JSON.parse(t)}).catch(function(){return fetch('data/site.json',{cache:'no-cache'}).then(function(r){if(!r.ok)throw 0;return r.json()})}):fetch('data/site.json',{cache:'no-cache'}).then(function(r){if(!r.ok)throw 0;return r.json()});
   src.then(set).catch(function(){
@@ -216,7 +220,7 @@ function load(){
     $('#main').innerHTML='<p>Henüz veri yüklenmedi.</p>';
   });
 }
-function cur(){return sel==='profile'?D.profile:D.projects[+sel]}
+function cur(){return sel==='profile'?D.profile:sel==='home'?D.home:D.projects[+sel]}
 function f(label,key,val,rows,hint,preview){
   var id='f-'+key;
   var el=rows?'<textarea id="'+id+'" data-k="'+key+'" rows="'+rows+'">'+esc(val)+'</textarea>':'<input id="'+id+'" data-k="'+key+'" value="'+esc(val)+'">';
@@ -236,7 +240,7 @@ function profileForm(){
    +'<div class="row">'+f('Instagram kullanıcı adı','instagram',P.instagram)+f('LinkedIn adresi','linkedin',P.linkedin,0,'https:// ile başlamalı.')+'</div>'+f('Adres','address',P.address)
    +'<div class="sect">Görseller</div>'
    +f('Fotoğraf dosyası','photo',P.photo,0,'Örn. assets/ridvan-foto.jpg',true)+pick('photo','image/*',false,'Dosya seç')
-   +f('Logo dosyası','logo',P.logo,0,'Üst köşede adının yanında hareketli görünür. Saydam PNG ya da SVG önerilir.',true)+pick('logo','image/png,image/svg+xml,image/webp,image/gif,image/jpeg',false,'Dosya seç');
+   +f('Logo dosyası','logo',P.logo,0,'Sitenin sol üst köşesinde küçük görünür. Saydam PNG ya da SVG önerilir. Koyu modda otomatik açık renge döner.',true)+pick('logo','image/png,image/svg+xml,image/webp,image/gif,image/jpeg',false,'Dosya seç');
 }
 function projectForm(i){
   var p=D.projects[i];
@@ -269,6 +273,43 @@ function themeForm(){
    +'<div class="btns" style="margin-bottom:20px"><button type="button" class="btn sm" data-tema="reset">İlk görünüme dön</button></div>'
    +'<p class="lbl">Önizleme</p><iframe class="frm" id="frm" src="index.html" title="Site önizlemesi"></iframe>';
 }
+function homeForm(){
+  var H=D.home,bg=HEX.test(String(H.bg).trim())?H.bg.trim():HOME_DEF.bg;
+  return '<h2>Ana sayfa</h2><p class="state" style="margin-top:-8px">Sitenin ilk açılan sayfası. Sırayla: tam ekran giriş görseli, açıklama yazısı ve seçili projeler. Sol üstteki küçük logo <b>Bilgilerim → Logo dosyası</b> alanından değişir. Değişiklikler aşağıdaki önizlemede hemen görünür, siteye geçmesi için <b>Yayınla</b>’ya bas.</p>'
+   +'<div class="sect">1. Giriş görseli</div>'
+   +f('Giriş görseli','image',H.image,0,'Ekrana oranı bozulmadan sığdırılır, kırpılmaz.',true)+pick('image','image/*',false,'Dosya seç')
+   +'<div class="fld"><label for="f-bg">Kenar rengi</label><div class="btns"><input id="f-bg" data-k="bg" value="'+esc(H.bg)+'" style="max-width:140px" placeholder="#D4CFCC"><span class="sw"><i id="bgsw" style="background:'+bg+'"></i></span><button type="button" class="btn sm" data-act="bgauto">Rengi görselden al</button></div><small>Görselin ekranda boş kalan kenarları bu renkle doldurulur. Görselin kendi zeminiyle aynı olursa kenarlar görünmez.</small></div>'
+   +f('Görsel açıklaması','alt',H.alt,0,'Görme engelli ziyaretçiler ve Google için kısa bir açıklama.')
+   +f('Menü yazısı','menuLabel',H.menuLabel,0,'Sağ üstteki düğmenin solundaki yazı.')
+   +'<div class="sect">2. Açıklama sayfası</div>'
+   +'<div class="row">'+f('Üstteki küçük yazı','kicker',H.kicker)+f('Başlık','title',H.title)+'</div>'
+   +f('Metin','text',H.text,12,'Her satır ayrı bir paragraf olur. İlk paragraf biraz daha büyük görünür.')
+   +'<div class="sect">3. Seçili projeler</div>'
+   +'<div class="fld"><label style="display:flex;gap:8px;align-items:center;text-transform:none;letter-spacing:0;font-size:15px;font-weight:400;color:var(--ink)"><input type="checkbox" data-k="showProjects" style="width:auto"'+(H.showProjects!==false?' checked':'')+'> İlk 4 okul projesini ana sayfada göster</label></div>'
+   +f('Bölüm başlığı','workTitle',H.workTitle)
+   +'<p class="lbl">Önizleme</p><iframe class="frm" id="frm" src="index.html" title="Site önizlemesi"></iframe>';
+}
+function withBlobs(d){
+  var s=JSON.stringify(d);
+  Object.keys(PURL).forEach(function(p){s=s.split(JSON.stringify(p)).join(JSON.stringify(PURL[p]))});
+  return JSON.parse(s);
+}
+var pvT=0;
+function showHome(){clearTimeout(pvT);pvT=setTimeout(function(){var w=$('#frm');w=w&&w.contentWindow;if(w&&w.__onizle){if(w.TEMA)w.TEMA.preview(D.theme);w.__onizle(withBlobs(D))}},150)}
+function bgAuto(){
+  var H=D.home;if(!H.image){note('Önce bir giriş görseli seç.');return}
+  var im=new Image();
+  im.onload=function(){
+    var c=document.createElement('canvas'),w=im.naturalWidth,h=im.naturalHeight;c.width=w;c.height=h;
+    var x=c.getContext('2d');x.drawImage(im,0,0);
+    var pts=[[2,2],[w-3,2],[2,h-3],[w-3,h-3],[w>>1,2],[w>>1,h-3]],r=0,g=0,b=0;
+    try{pts.forEach(function(p){var d=x.getImageData(p[0],p[1],1,1).data;r+=d[0];g+=d[1];b+=d[2]})}catch(e){note('Renk okunamadı. Kodu elle yazabilirsin.');return}
+    var hx='#'+[r,g,b].map(function(v){return ('0'+Math.round(v/pts.length).toString(16)).slice(-2)}).join('').toUpperCase();
+    H.bg=hx;setDirty(true);var i=$('#f-bg');if(i)i.value=hx;var s=$('#bgsw');if(s)s.style.background=hx;showHome();
+  };
+  im.onerror=function(){note('Görsel açılamadı.')};
+  im.src=PURL[H.image]||H.image;
+}
 function showTheme(){var w=$('#frm');w=w&&w.contentWindow;if(w&&w.TEMA)w.TEMA.preview(D.theme)}
 document.addEventListener('click',function(e){
   var b=e.target.closest('[data-tema]');if(!b||!D)return;
@@ -279,22 +320,24 @@ document.addEventListener('click',function(e){
 });
 function render(){
   if(!D)return;
-  var h='<button class="item'+(sel==='profile'?' on':'')+'" data-sel="profile">Bilgilerim</button><button class="item'+(sel==='theme'?' on':'')+'" data-sel="theme">Görünüm (font ve renk)</button>';
+  var h='<button class="item'+(sel==='home'?' on':'')+'" data-sel="home">Ana sayfa (giriş)</button><button class="item'+(sel==='profile'?' on':'')+'" data-sel="profile">Bilgilerim</button><button class="item'+(sel==='theme'?' on':'')+'" data-sel="theme">Görünüm (font ve renk)</button>';
   D.projects.forEach(function(p,i){h+='<button class="item'+(String(i)===String(sel)?' on':'')+'" data-sel="'+i+'">'+esc(label(p,i))+'</button>'});
   h+='<button class="btn primary" data-act="add" data-cat="okul" style="justify-content:center">+ Yeni okul projesi</button><button class="btn primary" data-act="add" data-cat="is" style="justify-content:center">+ Yeni proje (iş hayatı)</button>';
   $('#side').innerHTML=h;
-  $('#main').innerHTML=sel==='profile'?profileForm():sel==='theme'?themeForm():projectForm(+sel);
+  $('#main').innerHTML=sel==='profile'?profileForm():sel==='theme'?themeForm():sel==='home'?homeForm():projectForm(+sel);
   if(sel==='theme')$('#frm').addEventListener('load',showTheme);
+  if(sel==='home')$('#frm').addEventListener('load',function(){setTimeout(showHome,300)});
 }
 function lines(v){return String(v).split(/\n+/).map(function(x){return x.trim()}).filter(Boolean)}
 document.addEventListener('input',function(e){
   var t=e.target,k=t.getAttribute&&t.getAttribute('data-k');if(!k||!D)return;
-  var o=cur(),v=t.value;
+  var o=cur(),v=t.type==='checkbox'?t.checked:t.value;
   if(k==='gallery'||k==='videos')o[k]=lines(v);
   else if(k==='modelFile'){var x=v.trim();o.model=x?{file:x,kind:extOf(x)}:null}
   else o[k]=v;
   setDirty(true);
   if(k==='cat'){render();return}
+  if(sel==='home'){if(k==='bg'){var s=$('#bgsw');if(s&&HEX.test(v.trim()))s.style.background=v.trim()}showHome();return}
   if(k==='title'&&sel!=='profile'){var b=$('[data-sel="'+sel+'"]');if(b)b.textContent=label(o,+sel)}
 });
 document.addEventListener('change',function(e){
@@ -317,6 +360,7 @@ document.addEventListener('click',function(e){
   var b=e.target.closest('[data-sel],[data-act]');if(!b||!D)return;
   if(b.hasAttribute('data-sel')){sel=b.getAttribute('data-sel');render();window.scrollTo(0,0);return}
   var a=b.getAttribute('data-act'),i=+sel;
+  if(a==='bgauto'){bgAuto();return}
   if(a==='add'){
     D.projects.unshift({cat:b.getAttribute('data-cat')==='is'?'is':'okul',id:'p'+Math.random().toString(36).slice(2,8),title:'',year:String(new Date().getFullYear()),loc:'',type:'',area:'',footprint:'',software:'',status:'Proje',desc:'',cover:'',gallery:[],videos:[],model:null,modelLink:'',seed:Math.floor(Math.random()*90)+1});
     sel='0';setDirty(true);render();window.scrollTo(0,0);

@@ -8,14 +8,16 @@ var FONTS=[
   {id:'zarif',ad:'Zarif',not:'İnce ve hafif',d:"'Cormorant Garamond'"+SERIF,b:"'Jost'"+SANS,m:"'Jost'"+SANS,ls:'-.015em',g:'Cormorant+Garamond:wght@500;600;700&family=Jost:wght@400;500;600'},
   {id:'teknik',ad:'Teknik',not:'Çizim paftası gibi',d:"'Space Grotesk'"+SANS,b:"'IBM Plex Sans'"+SANS,m:"'Space Mono'"+MONO,g:'Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=Space+Mono:wght@400;700'},
   {id:'geometrik',ad:'Geometrik',not:'Yuvarlak ve sade',d:"'Outfit'"+SANS,b:"'Outfit'"+SANS,m:"'JetBrains Mono'"+MONO,ls:'-.03em',g:'Outfit:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500'},
-  {id:'cesur',ad:'Cesur',not:'Geniş ve güçlü',d:"'Syne'"+SANS,b:"'Inter'"+SANS,m:"'IBM Plex Mono'"+MONO,ls:'-.03em',g:'Syne:wght@500;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500'}
+  {id:'cesur',ad:'Cesur',not:'Geniş ve güçlü',d:"'Syne'"+SANS,b:"'Inter'"+SANS,m:"'IBM Plex Mono'"+MONO,ls:'-.03em',g:'Syne:wght@500;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500'},
+  {id:'sinir',ad:'Sınır',not:'Logodaki yazı tipi',d:"'Montserrat'"+SANS,b:"'Montserrat'"+SANS,m:"'Montserrat'"+SANS,ls:'-.01em',g:'Montserrat:wght@300;400;500;600'}
 ];
 /* [zemin, koyu zemin, kart, yazı, soluk yazı] */
 var GROUNDS=[
   {id:'tas',ad:'Taş grisi',l:['#ECEDEB','#E0E2DF','#F6F7F5','#0F1317','#5A6368'],k:['#0D1013','#171B1F','#14181C','#E8EBE9','#98A0A5']},
   {id:'beyaz',ad:'Beyaz',l:['#FFFFFF','#F0F0EE','#FAFAF9','#111111','#5F5F5F'],k:['#0A0A0A','#191919','#141414','#F2F2F2','#9C9C9C']},
   {id:'krem',ad:'Krem',l:['#F4EFE6','#E8E0D2','#FBF8F2','#1D1812','#675D50'],k:['#14110D','#211C16','#1B1712','#EFE8DC','#A79C8C']},
-  {id:'beton',ad:'Soğuk beton',l:['#E4E9EC','#D5DCE1','#F1F4F6','#101820','#52606B'],k:['#0C1116','#18212A','#131A21','#E4EBF0','#94A3AF']}
+  {id:'beton',ad:'Soğuk beton',l:['#E4E9EC','#D5DCE1','#F1F4F6','#101820','#52606B'],k:['#0C1116','#18212A','#131A21','#E4EBF0','#94A3AF']},
+  {id:'sinir',ad:'Sınır (logo zemini)',l:['#DCD7D4','#D0CBC7','#E6E2DF','#1B1816','#554D48'],k:['#141211','#1F1C1A','#1A1716','#ECE7E3','#A39B95']}
 ];
 /* [açık zeminde, koyu zeminde] */
 var ACCENTS=[
@@ -36,7 +38,7 @@ function vars(t,dark){
   var g=find(GROUNDS,t.ground),c=dark?g.k:g.l,a=find(ACCENTS,t.accent).c,ac=a?a[dark?1:0]:c[3];
   return '--bg:'+c[0]+';--bg2:'+c[1]+';--card:'+c[2]+';--ink:'+c[3]+';--mute:'+c[4]
     +';--line:'+rgba(c[3],dark?.15:.14)+';--art-fill:'+rgba(c[3],dark?.07:.06)
-    +';--accent:'+ac+';--on-accent:'+(dark?c[0]:'#FFFFFF')+';--danger:'+(dark?'#FF8A78':'#B3321F')+';color-scheme:'+(dark?'dark':'light')+';';
+    +';--accent:'+ac+';--on-accent:'+(dark?c[0]:'#FFFFFF')+';--danger:'+(dark?'#FF8A78':'#B3321F')+';--logo-inv:'+(dark?'invert(1)':'none')+';color-scheme:'+(dark?'dark':'light')+';';
 }
 function css(t){
   t=norm(t);

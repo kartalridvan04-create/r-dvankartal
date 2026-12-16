@@ -15,7 +15,18 @@
     "linkedin": "",
     "address": "",
     "photo": "assets/ridvan-foto.jpg",
-    "logo": ""
+    "logo": "assets/sinir-logo.png"
+  },
+  "home": {
+    "image": "assets/sinir-giris.jpg",
+    "bg": "#DCD7D4",
+    "alt": "SINIR Mimarlık: karanlık bir mekândan açılan, ışık sızan kapı",
+    "menuLabel": "Menü",
+    "kicker": "Sınır nedir?",
+    "title": "Sınır",
+    "text": "Sınır, iki şeyi birbirinden ayıran çizgidir. Ama aynı zamanda onların birbirine değdiği tek yerdir.\nMimarlıkta sınır; içeriyi dışarıdan, kamusal olanı özelden, gölgeyi ışıktan ayırır. Bir duvarın kalınlığı, bir kapının eşiği, bir pencerenin boşluğu mekânı tanımlar. İyi bir sınır kapatmaz, geçişi tasarlar.\nGündelik hayatta da sınırlar bizi biz yapar. Nerede durduğumuzu, neye açık olduğumuzu ve neyi koruduğumuzu gösterir. Sınırı fark etmek, onu aşmanın ilk adımıdır.\nSINIR Mimarlık, karanlıktan ışığa açılan o eşiği tasarımın merkezine koyar.",
+    "showProjects": false,
+    "workTitle": "Seçili projeler"
   },
   "projects": [
     {
@@ -205,7 +216,7 @@
   ],
   "theme": {
     "font": "klasik",
-    "ground": "tas",
+    "ground": "sinir",
     "accent": "mavi",
     "mode": "acik"
   }
