@@ -42,7 +42,17 @@ details li{margin:4px 0}
 .fld input:focus,.fld textarea:focus,.fld select:focus{outline:2px solid var(--accent);outline-offset:1px}
 .fld small{color:var(--mute)}
 .row{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:0 14px}
-.pv{display:block;max-width:180px;max-height:120px;border:1px solid var(--line);margin-top:6px;object-fit:cover}
+.pv{display:block;max-width:180px;max-height:120px;border:1px solid var(--line);margin-top:6px;object-fit:cover;border-radius:10px}
+.mlist{display:grid;gap:6px;margin-top:4px}
+.mrow{display:grid;grid-template-columns:72px minmax(0,1fr) auto;gap:10px;align-items:center;padding:6px;border:1px solid var(--line);border-radius:10px;background:var(--bg)}
+.mth{position:relative;width:72px;height:54px;border-radius:8px;overflow:hidden;background:#000;display:block}
+.mth img,.mth video{width:100%;height:100%;object-fit:cover;display:block}
+.mth b{position:absolute;inset:0;display:grid;place-items:center;color:#fff;font-size:16px;text-shadow:0 1px 3px #000}
+.mname{font-size:13px;overflow-wrap:anywhere;min-width:0}
+.mname i{font-style:normal;font-size:11px;padding:2px 6px;border-radius:99px;background:var(--accent);color:var(--on);margin-left:4px}
+.mrow .btns{gap:4px}
+.mrow .btn.sm{padding:4px 9px}
+@media (max-width:560px){.mrow{grid-template-columns:60px minmax(0,1fr)}.mth{width:60px;height:45px}.mrow .btns{grid-column:1/-1}}
 .sect{margin:22px 0 10px;padding-top:16px;border-top:1px solid var(--line);font-weight:600}
 .conn{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:12px 16px;margin-bottom:20px;display:grid;gap:10px}
 .conn .r{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
@@ -61,7 +71,7 @@ details li{margin:4px 0}
 .sw i{width:26px;height:26px;border-radius:50%;border:1px solid var(--line)}
 .frm{width:100%;height:560px;border:1px solid var(--line);border-radius:8px;background:var(--bg);display:block}
 </style>
-<script src="tema.js"></script>
+<script src="tema.js?v=3"></script>
 </head>
 <body>
 <div class="top"><div class="top-in">
@@ -209,7 +219,7 @@ var HOME_DEF={image:'',bg:'#DCD7D4',alt:'',menuLabel:'Menü',kicker:'',title:'',
 function norm(d){
   d.profile=d.profile||{};d.projects=d.projects||[];
   var h=d.home||{};d.home={};Object.keys(HOME_DEF).forEach(function(k){d.home[k]=h[k]==null?HOME_DEF[k]:h[k]});
-  d.projects.forEach(function(p){p.cat=p.cat==='is'?'is':'okul';p.gallery=p.gallery||[];p.videos=p.videos||[];if(!p.model||!p.model.file)p.model=null;p.modelLink=p.modelLink||''});
+  d.projects.forEach(function(p){p.cat=p.cat==='is'?'is':'okul';p.gallery=(p.gallery||[]).concat(p.videos||[]);p.videos=[];if(!p.model||!p.model.file)p.model=null;p.modelLink=p.modelLink||''});
   return d;
 }
 function set(d){D=norm(d);sel='home';setDirty(false);$('#msg').innerHTML='';render()}
@@ -251,14 +261,38 @@ function projectForm(i){
    +'<div class="row">'+f('Yıl','year',p.year)+f('Konum','loc',p.loc)+f('Program','type',p.type)+'</div>'
    +'<div class="row">'+f('Kapalı alan (m²)','area',p.area)+f('Taban alanı (m²)','footprint',p.footprint)+f('Durum','status',p.status)+'</div>'
    +f('Yazılımlar','software',p.software)+f('Açıklama','desc',p.desc,6,'Paragrafları ayırmak için boş satır bırak.')
-   +'<div class="sect">Görseller</div>'
+   +'<div class="sect">Görseller ve videolar</div>'
    +f('Kapak görseli','cover',p.cover,0,'Örn. assets/kale-kapak.jpg. Boş bırakılırsa örnek bir çizim gösterilir.',true)+pick('cover','image/*',false,'Dosya seç')
-   +f('Galeri','gallery',p.gallery.join('\n'),5,'Her satıra bir dosya yolu. Sıra sitedeki sıradır.')+pick('gallery','image/*',true,'Dosya ekle')
-   +'<div class="sect">Video ve 3B model</div>'
-   +f('Videolar','videos',p.videos.join('\n'),3,'Her satıra bir dosya yolu (MP4 veya WebM). Örn. assets/kale-tanitim.mp4')+pick('videos','video/mp4,video/webm,.mp4,.webm',true,'Video seç')
+   +'<div class="fld"><span class="lbl">Galeri (görsel ve video)</span><small>Sitede bu sırayla görünür. Okları kullanarak bir dosyayı öne ya da arkaya alabilirsin.</small><div class="mlist">'+mediaList(p)+'</div></div>'
+   +pick('gallery','image/*,video/mp4,video/webm,.mp4,.webm',true,'Görsel veya video ekle')
+   +'<div class="sect">3B model</div>'
    +f('3B model dosyası','modelFile',p.model?p.model.file:'',0,'.glb, .gltf veya .obj. Örn. assets/kale-model.glb')+pick('modelFile','.glb,.gltf,.obj',false,'Model seç')
    +f('BIM 360 / Dalux bağlantısı','modelLink',p.modelLink,0,'İsteğe bağlı. https:// ile başlamalı.');
 }
+var isVid=function(x){return /\.(mp4|webm|mov)$/i.test(String(x||''))};
+function mediaList(p){
+  var g=p.gallery,n=g.length;
+  if(!n)return '<p class="state" style="margin:4px 0">Henüz görsel ya da video yok.</p>';
+  return g.map(function(x,i){
+    var src=esc(PURL[x]||x),v=isVid(x);
+    var b=function(m,t,l,dis){return '<button type="button" class="btn sm" data-med="'+m+'" data-i="'+i+'" aria-label="'+l+'" title="'+l+'"'+(dis?' disabled':'')+'>'+t+'</button>'};
+    return '<div class="mrow"><span class="mth">'+(v?'<video src="'+src+'" muted preload="metadata"></video><b>▶</b>':'<img src="'+src+'" alt="" loading="lazy">')+'</span>'
+      +'<span class="mname"><b>'+(i+1)+'.</b> '+esc(String(x).split('/').pop())+(v?' <i>video</i>':'')+'</span>'
+      +'<span class="btns">'+b('top','⤒','En başa al',i===0)+b('up','↑','Bir öne al',i===0)+b('down','↓','Bir arkaya al',i===n-1)+b('end','⤓','En sona al',i===n-1)
+      +(v?'':b('cover','Kapak yap','Bunu kapak görseli yap',p.cover===x))+b('rm','✕','Galeriden çıkar')+'</span></div>';
+  }).join('');
+}
+document.addEventListener('click',function(e){
+  var b=e.target.closest('[data-med]');if(!b||!D||sel==='profile'||sel==='home'||sel==='theme')return;
+  var p=D.projects[+sel],g=p.gallery,i=+b.getAttribute('data-i'),m=b.getAttribute('data-med'),x=g[i];
+  if(m==='top'){g.splice(i,1);g.unshift(x)}
+  else if(m==='end'){g.splice(i,1);g.push(x)}
+  else if(m==='up'&&i>0){g[i]=g[i-1];g[i-1]=x}
+  else if(m==='down'&&i<g.length-1){g[i]=g[i+1];g[i+1]=x}
+  else if(m==='cover'){p.cover=x}
+  else if(m==='rm'){g.splice(i,1)}
+  setDirty(true);var y=window.scrollY;render();window.scrollTo(0,y);
+});
 function label(p,i){return (p.cat==='is'?'Projeler · ':'Okul · ')+(i+1)+'. '+(p.title||'Adsız proje')}
 function themeForm(){
   var t=TEMA.norm(D.theme);

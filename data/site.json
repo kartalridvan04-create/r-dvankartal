@@ -18,7 +18,7 @@
     "logo": "assets/sinir-logo.png"
   },
   "home": {
-    "image": "assets/sinir-giris.jpg",
+    "image": "assets/sinir-giris-acik.jpg",
     "bg": "#DCD7D4",
     "alt": "SINIR Mimarlık: karanlık bir mekândan açılan, ışık sızan kapı",
     "menuLabel": "Menü",
